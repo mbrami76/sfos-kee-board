@@ -8,7 +8,7 @@ Kee-Board is not affiliated with KeePass, KeePassXC or Jolla.
 
 ## Help needed
 
-- **Translations.** Italian is maintained and has not been checked by a native speaker. French, German, Spanish and Portuguese are machine drafts. Corrections by native speakers and further languages are welcome; the files and the way to send them are described in [CONTRIBUTING.md](CONTRIBUTING.md#translations).
+- **Translations.** Italian and english are maintained and have been checked by a native speaker. French, German, Spanish and Portuguese are machine drafts. Corrections by native speakers and further languages are welcome; the files and the way to send them are described in [CONTRIBUTING.md](CONTRIBUTING.md#translations).
 - **Support.** The development can be supported on [Liberapay](https://liberapay.com/mbrami76).
 
 | Main keys | Entry panel | Other fields |
