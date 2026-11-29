@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Copyright (C) 2026 Michele Brami -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<g fill="none" stroke="#78909c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="15" cy="15" r="8"/>
+<path d="M21 21L40 40M34 34l-5 5M39 39l-5 5"/>
+</g>
+</svg>

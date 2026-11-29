@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Michele Brami
+
+[Desktop Entry]
+Type=Application
+Name=Kee-Board
+Comment=Passwords and one-time codes in the keyboard
+Icon=sfos-keeboard
+Exec=sfos-keeboard
+X-Nemo-Application-Type=silica-qt5
+
+[X-Sailjail]
+OrganizationName=it.michelebrami
+ApplicationName=sfos-keeboard
+Sandboxing=Disabled

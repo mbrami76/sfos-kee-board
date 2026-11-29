@@ -1,0 +1,16 @@
+# The daemon's only interface: one private socket. The user's service manager listens on it, so the
+# path exists before the daemon runs, survives a restart of the daemon, and nobody else can bind it
+# first (R-SEC-3, R-SEC-6). A connection starts the daemon.
+[Unit]
+Description=Kee-Board vault daemon socket
+
+[Socket]
+ListenStream=%t/it.michelebrami/sfos-keeboard/daemon.sock
+# The directory is created 0700 and the socket 0600: only this user can reach it.
+DirectoryMode=0700
+SocketMode=0600
+Accept=no
+# The path is removed when the unit stops (and at uninstall), so no stale file is left to be mistaken for the
+# daemon; while the unit is stopped the path is free, which is the case the client has to survive.
+RemoveOnStop=yes
+Service=sfos-keeboard-daemon.service

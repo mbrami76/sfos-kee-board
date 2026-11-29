@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Copyright (C) 2026 Michele Brami -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<path d="M4 10c7-3 14-3 20 2v28c-6-5-13-5-20-2z" fill="#ffca28"/>
+<path d="M44 10c-7-3-14-3-20 2v28c6-5 13-5 20-2z" fill="#ffa000"/>
+<path d="M8 15c5-1 9 0 13 2M8 21c5-1 9 0 13 2M8 27c5-1 9 0 13 2M40 15c-5-1-9 0-13 2M40 21c-5-1-9 0-13 2M40 27c-5-1-9 0-13 2" stroke="#fff3e0" stroke-width="1.500" fill="none"/>
+</svg>

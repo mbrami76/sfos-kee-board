@@ -1,0 +1,18 @@
+[Unit]
+Description=Kee-Board vault daemon
+Requires=sfos-keeboard-daemon.socket
+After=sfos-keeboard-daemon.socket
+
+[Service]
+# Always this unit, started by a connection to its socket and never through a launcher, so that the
+# way the process starts never changes. The ExecStart= line must stay as it is in every
+# version. No restart: the next connection starts it again,
+# locked. The listening socket arrives as descriptor 3 (LISTEN_FDS); the daemon binds no path.
+Type=simple
+ExecStart=/usr/bin/sfos-keeboard-daemon
+LimitCORE=0
+# The allocator fills freed memory with a fixed byte (the daemon asks for it), except blocks that go to
+# glibc's per-thread cache. Without the cache a freed copy of a short string is filled too. Measured
+# on the emulator: no copy of the database text after lock in 4 of 5 scan runs with this line and in
+# none of 4 without it; unlock and search take about 10 to 20 percent longer (R-SEC-5).
+Environment=GLIBC_TUNABLES=glibc.malloc.tcache_count=0

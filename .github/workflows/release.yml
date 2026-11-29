@@ -1,0 +1,62 @@
+# Builds the packages for the phone (aarch64) and the emulator (i486) in the Sailfish OS platform SDK
+# container. A tag that starts with "v" also creates a release with the packages attached; a tag that
+# contains "rc" is marked as a pre-release. A manual run only builds and keeps the packages as an artifact.
+name: Build packages
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  # Release of the build target in the container images. The images are published by a third party;
+  # this release has to exist there (see the tags of coderus/sailfishos-platform-sdk-aarch64 and -i486).
+  RELEASE: 5.0.0.43
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build aarch64
+        uses: coderus/github-sfos-build@sfos5
+        with:
+          release: ${{ env.RELEASE }}
+          arch: aarch64
+
+      - name: Build i486
+        uses: coderus/github-sfos-build@sfos5
+        with:
+          release: ${{ env.RELEASE }}
+          arch: i486
+
+      - name: Checksums
+        run: |
+          cd RPMS
+          sha256sum *.rpm > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Keep the packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: |
+            RPMS/*.rpm
+            RPMS/SHA256SUMS
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          prerelease: ${{ contains(github.ref_name, 'rc') }}
+          body: |
+            Packages built by the workflow from the tagged source. They are not signed with GPG; the checksums are in SHA256SUMS.
+            aarch64: phone. i486: emulator.
+          files: |
+            RPMS/*.rpm
+            RPMS/SHA256SUMS

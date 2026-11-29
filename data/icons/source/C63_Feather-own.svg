@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Copyright (C) 2026 Michele Brami -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<rect x="13" y="3" width="22" height="42" rx="4" fill="#546e7a"/>
+<rect x="15.500" y="8" width="17" height="28" fill="#8bc34a"/>
+<circle cx="24" cy="40.500" r="2.200" fill="#cfd8dc"/>
+<rect x="21" y="5" width="6" height="1.600" rx="0.800" fill="#cfd8dc"/>
+<path d="M19 18h10v8H19z" fill="#dcedc8"/>
+</svg>
