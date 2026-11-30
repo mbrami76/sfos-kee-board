@@ -15,7 +15,7 @@ permissions:
 env:
   # Release of the build target in the container images. The images are published by a third party;
   # this release has to exist there (see the tags of coderus/sailfishos-platform-sdk-aarch64 and -i486).
-  RELEASE: 5.0.0.43
+  RELEASE: 5.1.0.11
 
 jobs:
   build:
