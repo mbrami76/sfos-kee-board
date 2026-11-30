@@ -33,7 +33,7 @@ The Sailfish SDK commands are in the [README](README.md#building). The host test
 
 ## Translations
 
-Files: `app/translations/sfos-keeboard-<language>.ts` and `layout/translations/sfos-keeboard-layout-<language>.ts`. English is the source and Italian is maintained. French, German, Spanish and Portuguese are machine drafts, and all drafts are to be marked as such until a native speaker has reviewed them. Corrections by native speakers are welcome. Every message of a file is complete, and texts are checked on screen because long words may not fit.
+Files: `app/translations/sfos-keeboard-<language>.ts` and `layout/translations/sfos-keeboard-layout-<language>.ts`. English is the source; English and Italian have been reviewed by a native Italian speaker. French, German, Spanish and Portuguese are machine drafts, to be marked as such until a native speaker has reviewed them. Corrections by native speakers are welcome. Every message of a file is complete, and texts are checked on screen because long words may not fit.
 
 ## Licence of contributions
 

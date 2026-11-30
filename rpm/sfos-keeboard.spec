@@ -4,7 +4,7 @@
 Name:       sfos-keeboard
 Summary:    Passwords and one-time codes in the keyboard
 # The only place that holds the version; common.pri reads it for builds outside rpmbuild.
-Version:    1.0.0
+Version:    1.0.1
 Release:    1
 # The Sailfish OS package lint only accepts this spelling (GPL-3.0-or-later in the source files).
 License:    GPLv3+
@@ -168,6 +168,11 @@ fi
 %{?debug_tools:%{_bindir}/kbimitate}
 
 %changelog
+* Mon Nov 30 2026 Michele Brami <info@michelebrami.it> - 1.0.1-1
+- New launcher icon; no other change to the program. The package also builds inside the source
+  tree, and the release workflow builds the packages from the tagged source again. The documents
+  state which translations are reviewed: English and Italian.
+
 * Sun Nov 29 2026 Michele Brami <info@michelebrami.it> - 1.0.0-1
 - First release. Keyboard layout for the default Sailfish OS keyboard, with a vault service that
   opens KDBX 4 and KDBX 3.0 and 3.1 databases (a file is saved in its own version) and types user

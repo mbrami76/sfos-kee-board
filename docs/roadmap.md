@@ -7,7 +7,7 @@ The list names directions of work. It carries no dates and no promise. Requireme
 - Checks on the phone that are still open: lock signals, app recognition and "Remember for this app?", the paste keys and the clearing of the clipboard, the clipboard icon, the other fields and the eye keys, Del and the compact keys in the fields of other apps, Edit in app.
 - Memory scans of the app after a value has been shown or copied.
 - Checks on the phone of the approval on the keyboard and of the password proof.
-- Translations reviewed by native speakers.
+- French, German, Spanish and Portuguese reviewed by native speakers.
 - Submission to SailfishOS:Chum.
 
 ## Kee-Board itself
