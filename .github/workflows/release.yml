@@ -39,14 +39,16 @@ jobs:
       # environment of the SDK does not see other paths, and the build directory is outside that copy.
       # The container user is not the runner user, hence the writable output directory. The limit of open
       # files is set because zypper in the container runs for a very long time when the Docker host passes
-      # on a limit near one billion.
+      # on a limit near one billion. The AppArmor profile of Docker is switched off for this container,
+      # because under it the runner refuses the Unix socket that the build environment of the SDK needs; the
+      # system call filter and the capability limits of Docker stay.
       - name: Build
         run: |
           mkdir RPMS
           chmod a+w RPMS
           for arch in aarch64 i486; do
             echo "::group::Build $arch"
-            docker run --rm --ulimit nofile=1024:524288 \
+            docker run --rm --ulimit nofile=1024:524288 --security-opt apparmor=unconfined \
               -v "$RUNNER_TEMP/src:/src:ro" -v "$PWD/RPMS:/out" \
               -e TARGET="SailfishOS-$RELEASE-$arch" \
               "$SDK_IMAGE:$RELEASE" \
