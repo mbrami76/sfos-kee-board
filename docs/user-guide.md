@@ -186,6 +186,6 @@ The package is removed like any other. The layout is taken out of the keyboard s
 
 | Language | State |
 |---|---|
-| English | Source, maintained |
-| Italian | Maintained, not validated by a native speaker |
-| French, German, Spanish, Portuguese | Machine drafts |
+| English | Source, reviewed |
+| Italian | Maintained, reviewed by a native speaker |
+| French, German, Spanish, Portuguese | Machine drafts, not reviewed |

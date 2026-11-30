@@ -10,7 +10,7 @@ Kee-Board is licensed under GPL-3.0-or-later ([LICENSE](../LICENSE)).
 | Entry icons, taken from KeePassXC (icons8 flat-color-icons, paomedia small-n-flat, KeePassXC Team and others) | Per file: MIT, CC0-1.0 or GPL-2.0-or-later | [keepassxreboot/keepassxc](https://github.com/keepassxreboot/keepassxc), commit `cd42236540c1cfca332c0f051d981acfdacf7b4e`; list per file in [data/icons/LICENSES.md](../data/icons/LICENSES.md) |
 | Icons 38, 62, 63, 64 and 65 (replacements for brand glyphs), default icon | Original work of the project | `data/icons/` |
 | Key icons of the layout | Original work of the project | `layout/layouts/` |
-| Launcher icon | Part of the project, GPL-3.0-or-later | `data/icons/` |
+| Launcher icon, made for the project with parts of two Openclipart drawings: "Finger Point nog" by [rduris](https://openclipart.org/artist/rduris) and "Computer keyboard key" by [PsyToolkit](https://openclipart.org/artist/PsyToolkit) | Icon: GPL-3.0-or-later; the two drawings: [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) ([Openclipart terms](https://openclipart.org/share)) | `data/launcher/sfos-keeboard.svg`, rendered to `data/icons/` |
 
 The libraries Qt, OpenSSL, zlib, mlite and libsailfishapp are used from the system and are not part of the package.
 

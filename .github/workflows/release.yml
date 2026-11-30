@@ -1,6 +1,7 @@
 # Builds the packages for the phone (aarch64) and the emulator (i486) in the Sailfish OS platform SDK
 # container. A tag that starts with "v" also creates a release with the packages attached; a tag that
-# contains "rc" is marked as a pre-release. A manual run only builds and keeps the packages as an artifact.
+# contains "rc" is marked as a pre-release. A manual run on a branch only builds and keeps the packages as
+# an artifact; a manual run on a tag also creates the release.
 name: Build packages
 
 on:
@@ -13,27 +14,45 @@ permissions:
   contents: write
 
 env:
-  # Release of the build target in the container images. The images are published by a third party;
-  # this release has to exist there (see the tags of coderus/sailfishos-platform-sdk-aarch64 and -i486).
+  # Release of the build target, which is also the tag of the container image. The image holds the targets
+  # of all architectures and is published by a third party.
+  # The sources use MDConfItem of mlite5, which Sailfish OS provides from 5.1, so an older image does not build.
   RELEASE: 5.1.0.11
+  SDK_IMAGE: coderus/sailfishos-platform-sdk
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Build aarch64
-        uses: coderus/github-sfos-build@sfos5
+      - uses: actions/checkout@v7
         with:
-          release: ${{ env.RELEASE }}
-          arch: aarch64
+          persist-credentials: false
 
-      - name: Build i486
-        uses: coderus/github-sfos-build@sfos5
-        with:
-          release: ${{ env.RELEASE }}
-          arch: i486
+      # Only the committed files, without .git: the SDK would otherwise add the branch, a time stamp and
+      # the commit hash to the package version, which is the one in the spec.
+      - name: Export the sources
+        run: |
+          mkdir "$RUNNER_TEMP/src"
+          git archive --format=tar HEAD | tar -x -C "$RUNNER_TEMP/src"
+
+      # The sources are copied into the home directory of the container user, because the build
+      # environment of the SDK does not see other paths, and the build directory is outside that copy.
+      # The container user is not the runner user, hence the writable output directory. The limit of open
+      # files is set because zypper in the container runs for a very long time when the Docker host passes
+      # on a limit near one billion.
+      - name: Build
+        run: |
+          mkdir RPMS
+          chmod a+w RPMS
+          for arch in aarch64 i486; do
+            echo "::group::Build $arch"
+            docker run --rm --ulimit nofile=1024:524288 \
+              -v "$RUNNER_TEMP/src:/src:ro" -v "$PWD/RPMS:/out" \
+              -e TARGET="SailfishOS-$RELEASE-$arch" \
+              "$SDK_IMAGE:$RELEASE" \
+              bash -exc 'cp -r /src "$HOME/src" && mkdir "$HOME/build" && cd "$HOME/build" && mb2 -t "$TARGET" build "$HOME/src" && cp RPMS/*.rpm /out/'
+            echo "::endgroup::"
+          done
 
       - name: Checksums
         run: |
@@ -42,18 +61,20 @@ jobs:
           cat SHA256SUMS
 
       - name: Keep the packages
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: packages
+          if-no-files-found: error
           path: |
             RPMS/*.rpm
             RPMS/SHA256SUMS
 
       - name: Release
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           prerelease: ${{ contains(github.ref_name, 'rc') }}
+          fail_on_unmatched_files: true
           body: |
             Packages built by the workflow from the tagged source. They are not signed with GPG; the checksums are in SHA256SUMS.
             aarch64: phone. i486: emulator.
