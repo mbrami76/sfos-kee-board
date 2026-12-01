@@ -21,7 +21,7 @@ Kee-Board is not affiliated with KeePass, KeePassXC or Jolla.
 
 ## State
 
-Version 1.0.0. Several functions have been checked on the emulator only; the state of each is in [docs/requirements.md](docs/requirements.md). No independent security audit has been made.
+Version 1.0.1. Several functions have been checked on the emulator only; the state of each is in [docs/requirements.md](docs/requirements.md). No independent security audit has been made.
 
 ## Features
 
@@ -43,14 +43,13 @@ Version 1.0.0. Several functions have been checked on the emulator only; the sta
 
 ## Installation
 
-No release has been published yet. When releases exist:
+- **RPM** from the [releases page](https://github.com/mbrami76/sfos-kee-board/releases) of the repository: `aarch64` for the phone, `i486` for the emulator. From version 1.0.1 a release carries a `SHA256SUMS` file; the downloaded files are checked before installation:
+
+```
+sha256sum -c --ignore-missing SHA256SUMS
+```
 
 - **SailfishOS:Chum**, once the package is listed there.
-- **RPM** from the releases page of the repository. Each release carries a `SHA256SUMS` file; the downloaded files are checked before installation:
-
-```
-sha256sum -c SHA256SUMS
-```
 
 The package `sfos-keeboard-tools` is for diagnosis and is not needed.
 
